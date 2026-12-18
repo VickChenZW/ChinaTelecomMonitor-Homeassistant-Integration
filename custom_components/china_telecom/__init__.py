@@ -70,9 +70,18 @@ async def async_update_options(hass: HomeAssistant, entry: ConfigEntry) -> None:
 
 async def async_register_lovelace_resource(hass: HomeAssistant) -> None:
     """Register the CTM Telecom card as a Lovelace resource."""
-    if hass.data.setdefault(DOMAIN, {}).get("card_resource_registered"):
-        return
+    domain_data = hass.data.setdefault(DOMAIN, {})
+    lock = domain_data.get("card_registration_lock")
+    if lock is None:
+        lock = domain_data["card_registration_lock"] = asyncio.Lock()
+    async with lock:
+        if domain_data.get("card_resource_registered"):
+            return
+        await _async_register_lovelace_resource(hass)
 
+
+async def _async_register_lovelace_resource(hass: HomeAssistant) -> None:
+    """Complete global card registration while holding the domain lock."""
     await async_setup_component(hass, "lovelace", {})
     await async_register_card_static_path(hass)
 

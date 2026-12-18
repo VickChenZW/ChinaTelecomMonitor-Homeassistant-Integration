@@ -1,5 +1,7 @@
 # CTM电信 Home Assistant 集成（一体化）
 
+本分支 v1.1.8 修复多个电信账号并发启动时重复注册前端卡片的错误。原有账号可以原地升级。
+
 这是一个基于 [ChinaTelecomMonitor](https://github.com/Cp0204/ChinaTelecomMonitor) 核心逻辑，并**直接集成到 Home Assistant** 的中国电信话费、通话、流量套餐用量监控解决方案。
 
 **本项目已将数据获取功能与 Home Assistant 集成合二为一，不再需要单独部署 `ChinaTelecomMonitor` 的 API 服务。**
@@ -38,7 +40,7 @@ UI配置框：
 
 1.  打开 Home Assistant 左侧菜单，点击 **HACS**。
 2.  进入右上角菜单 → 选择 **“自定义存储库”**。
-3.  填入仓库地址：`https://github.com/hlhk2017/ChinaTelecomMonitor-Homeassistant-Integration`
+3.  填入仓库地址：`https://github.com/VickChenZW/ChinaTelecomMonitor-Homeassistant-Integration`
 4.  类型选择 **集成 (Integration)**，点击添加。
 5.  返回 HACS 主界面，搜索并安装 **“CTM电信”**。
 6.  安装完成后，前往 **“设置 → 设备与服务 → 添加集成”**。
